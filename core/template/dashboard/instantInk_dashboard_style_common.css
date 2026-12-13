@@ -1,0 +1,601 @@
+/*
+ * instantInk - Widget dashboard : mise en page commune à tous les thèmes
+ * Les couleurs sont définies par variables dans instantInk_dashboard_style_dark.css / instantInk_dashboard_style_light.css
+ */
+
+/* ---------- Conteneur ---------- */
+
+/* Même marge (12px) en haut, en bas et sur les côtés.
+   Toutes les hauteurs sont fixes : la hauteur du widget (widgetHeight dans le template) en découle exactement. */
+.instantInk_flat {
+	display: flex !important;
+	flex-direction: column;
+	gap: 8px;
+	box-sizing: border-box !important;
+	padding: 12px !important;
+	overflow: hidden;
+	text-align: left;
+	line-height: normal;
+	background: var(--instantink-widget) !important;
+	border-radius: 18px !important;
+	box-shadow: var(--instantink-shadow);
+}
+
+.instantInk_flat *,
+.instantInk_flat *::before,
+.instantInk_flat *::after {
+	box-sizing: border-box;
+}
+
+/* Graphique de fond optionnel de Jeedom : hors du flux pour ne pas décaler le contenu */
+.instantInk_flat > .eqlogicbackgraph {
+	position: absolute !important;
+}
+
+/* ---------- Barre de titre personnalisée ---------- */
+
+.instantInk_flat .ii-header {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 2px;
+}
+
+.instantInk_flat .ii-logo {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	font-size: 21px;
+	color: var(--instantink-logo);
+}
+
+.instantInk_flat .ii-header__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.instantInk_flat .ii-header__name {
+	display: block;
+	overflow: hidden;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 19px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--instantink-text) !important;
+	text-decoration: none !important;
+}
+
+.instantInk_flat .ii-header__name .object_name {
+	font-size: 11px;
+	font-weight: 400;
+	color: var(--instantink-dim);
+}
+
+.instantInk_flat .ii-header__sub {
+	overflow: hidden;
+	font-size: 11px;
+	line-height: 15px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--instantink-dim);
+}
+
+.instantInk_flat .ii-header__sub i {
+	margin-right: 4px;
+}
+
+.instantInk_flat .ii-refresh {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 32px !important;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 13px;
+	color: #ffffff !important;
+	background: var(--instantink-icon) !important;
+	border: 0 !important;
+	border-radius: 50% !important;		/* le cœur Jeedom impose son arrondi sur tous les boutons */
+	box-shadow: none !important;
+	cursor: pointer;
+}
+
+.instantInk_flat .ii-refresh:hover {
+	filter: brightness(1.15);
+}
+
+/* Bouton secondaire (obtenir l'historique) */
+.instantInk_flat .ii-refresh--secondary {
+	color: var(--instantink-icon-text) !important;
+	background: var(--instantink-icon-bg) !important;
+}
+
+/* ---------- Eléments génériques ---------- */
+
+.instantInk_flat .ii-card {
+	flex: none;
+	background: var(--instantink-card);
+	border: 1px solid var(--instantink-border);
+	border-radius: 13px;
+	box-shadow: var(--instantink-shadow);
+}
+
+.instantInk_flat .ii-label {
+	overflow: hidden;
+	font-size: 11px;
+	line-height: 14px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--instantink-muted);
+}
+
+.instantInk_flat .ii-label i {
+	width: 13px;
+	margin-right: 5px;
+	text-align: center;
+	color: var(--instantink-icon-text);
+}
+
+.instantInk_flat .ii-value {
+	overflow: hidden;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 18px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--instantink-text);
+}
+
+.instantInk_flat .ii-value small {
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--instantink-muted);
+}
+
+.instantInk_flat .ii-card__title {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 16px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+	letter-spacing: 0.06em;
+	white-space: nowrap;
+	text-transform: uppercase;
+	color: var(--instantink-muted);
+}
+
+.instantInk_flat .ii-card__title > i {
+	width: 14px;
+	font-size: 12px;
+	text-align: center;
+	color: var(--instantink-icon-text);
+}
+
+.instantInk_flat .ii-card__aside {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-left: auto;
+	font-size: 11.5px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+	white-space: nowrap;
+	color: var(--instantink-muted);
+}
+
+.instantInk_flat .ii-card__aside b {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--instantink-text);
+}
+
+/* Pastille d'état (niveaux d'encre) */
+.instantInk_flat .ii-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	height: 22px;
+	padding: 0 8px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	white-space: nowrap;
+	color: var(--instantink-muted);
+	background: var(--instantink-inset);
+	border-radius: 7px;
+}
+
+.instantInk_flat .ii-chip.is-ok { color: var(--instantink-ok); background: var(--instantink-ok-bg); }
+.instantInk_flat .ii-chip.is-warn { color: var(--instantink-warn); background: var(--instantink-warn-bg); }
+
+/* ---------- Imprimante, période et abonnement ---------- */
+
+.instantInk_flat .ii-hero {
+	display: flex;
+	align-items: center;
+	height: 140px;
+	padding: 10px;
+}
+
+.instantInk_flat .ii-hero__picture {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 183px;
+	height: 120px;
+	margin-left: -4px;
+}
+
+/* PNG transparent de l'imprimante posé directement sur la carte, centré et réduit à la zone (quelle que soit sa taille d'origine) */
+.instantInk_flat .ii-hero__picture img {
+	display: block;
+	width: auto !important;
+	height: auto !important;
+	max-width: 100% !important;
+	max-height: 120px !important;
+	margin: 0 auto !important;
+	object-fit: contain;
+	filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+}
+
+.instantInk_flat .ii-hero__sep {
+	flex: none;
+	align-self: stretch;
+	width: 1px;
+	margin: 8px 12px 8px 4px;
+	background: var(--instantink-border);
+}
+
+.instantInk_flat .ii-hero__info {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+
+.instantInk_flat .ii-hero .ii-value {
+	font-size: 17px;
+	line-height: 22px;
+}
+
+.instantInk_flat .ii-hero .ii-value small {
+	font-size: 11.5px;
+}
+
+/* ---------- Tuiles ---------- */
+
+.instantInk_flat .ii-status-grid {
+	display: grid;
+	flex: none;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.instantInk_flat .ii-status {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	height: 54px;
+	padding: 0 10px;
+}
+
+.instantInk_flat .ii-status > div {
+	min-width: 0;
+}
+
+.instantInk_flat .ii-status__icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	font-size: 15px;
+	color: var(--instantink-icon-text);
+	background: var(--instantink-icon-bg);
+	border-radius: 10px;
+}
+
+/* Forfait presque consommé : icône et valeur en orange */
+.instantInk_flat .ii-status.is-warn .ii-status__icon { color: var(--instantink-warn); background: var(--instantink-warn-bg); }
+.instantInk_flat .ii-status.is-warn .ii-value > span:first-child { color: var(--instantink-warn); }
+
+/* ---------- Niveaux d'encre ---------- */
+
+.instantInk_flat .ii-ink-card {
+	height: 160px;
+	padding: 10px 12px;
+}
+
+.instantInk_flat .ii-inks {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	margin-top: 10px;
+}
+
+.instantInk_flat .ii-ink {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* Réservoir : cadre, bouchon, graduations et reflet */
+.instantInk_flat .ii-tank {
+	position: relative;
+	width: 44px;
+	height: 84px;
+	overflow: hidden;
+	background: var(--instantink-inset);
+	border: 2px solid var(--instantink-tank-border);
+	border-radius: 9px;
+}
+
+.instantInk_flat .ii-tank::before {
+	content: '';
+	position: absolute;
+	z-index: 3;
+	top: -2px;
+	left: 50%;
+	width: 18px;
+	height: 6px;
+	margin-left: -9px;
+	background: var(--instantink-tank-border);
+	border-radius: 0 0 4px 4px;
+}
+
+/* Graduations à 25, 50 et 75 % */
+.instantInk_flat .ii-tank::after {
+	content: '';
+	position: absolute;
+	z-index: 3;
+	top: 0;
+	right: 4px;
+	bottom: 0;
+	width: 6px;
+	background: linear-gradient(var(--instantink-tick), var(--instantink-tick)) 0 25% / 100% 1.5px no-repeat,
+				linear-gradient(var(--instantink-tick), var(--instantink-tick)) 0 50% / 100% 1.5px no-repeat,
+				linear-gradient(var(--instantink-tick), var(--instantink-tick)) 0 75% / 100% 1.5px no-repeat;
+}
+
+.instantInk_flat .ii-tank__level {
+	position: absolute;
+	z-index: 1;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 0;
+	background: linear-gradient(180deg, var(--ii-ink-light) 0%, var(--ii-ink) 100%);
+	border-top: 3px solid var(--ii-ink-light);
+	transition: height 0.6s ease;
+}
+
+.instantInk_flat .ii-tank__level.is-empty {
+	border-top-width: 0;
+}
+
+.instantInk_flat .ii-tank__shine {
+	position: absolute;
+	z-index: 2;
+	top: 12px;
+	bottom: 8px;
+	left: 6px;
+	width: 5px;
+	background: rgba(255, 255, 255, 0.18);
+	border-radius: 3px;
+}
+
+/* Cartouche basse : cadre et pourcentage en orange, pastille ! */
+.instantInk_flat .ii-tank__alert {
+	position: absolute;
+	z-index: 4;
+	top: 12px;
+	left: 50%;
+	display: none;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	margin-left: -10px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #1a1f29;
+	background: var(--instantink-warn);
+	border-radius: 50%;
+}
+
+.instantInk_flat .ii-ink.is-low .ii-tank {
+	border-color: var(--instantink-warn);
+	box-shadow: 0 0 0 3px var(--instantink-warn-bg);
+}
+
+.instantInk_flat .ii-ink.is-low .ii-tank__alert {
+	display: grid;
+}
+
+.instantInk_flat .ii-ink__value {
+	margin-top: 7px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 17px;
+	color: var(--instantink-text);
+}
+
+.instantInk_flat .ii-ink.is-low .ii-ink__value {
+	color: var(--instantink-warn);
+}
+
+.instantInk_flat .ii-ink__name {
+	font-size: 11px;
+	line-height: 14px;
+	color: var(--instantink-dim);
+}
+
+/* Couleurs des encres */
+.instantInk_flat .ii-ink--K { --ii-ink: var(--instantink-ink-k); --ii-ink-light: var(--instantink-ink-k-light); }
+.instantInk_flat .ii-ink--C { --ii-ink: #06b6d4; --ii-ink-light: #22d3ee; }
+.instantInk_flat .ii-ink--M { --ii-ink: #db2777; --ii-ink-light: #f472b6; }
+.instantInk_flat .ii-ink--Y { --ii-ink: #eab308; --ii-ink-light: #fde047; }
+
+/* ---------- Pages de la période ---------- */
+
+.instantInk_flat .ii-pages-card {
+	height: 136px;
+	padding: 10px 12px;
+}
+
+.instantInk_flat .ii-pages {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	height: 92px;
+	margin-top: 8px;
+}
+
+.instantInk_flat .ii-ring {
+	position: relative;
+	flex: none;
+	width: 86px;
+	height: 86px;
+}
+
+.instantInk_flat .ii-ring svg {
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+}
+
+.instantInk_flat .ii-ring circle {
+	fill: none;
+	stroke-width: 7;
+}
+
+.instantInk_flat .ii-ring__track {
+	stroke: var(--instantink-track);
+}
+
+.instantInk_flat .ii-ring__arc {
+	stroke: var(--instantink-accent);
+	stroke-linecap: round;
+	stroke-dasharray: 0 100;
+	transition: stroke-dasharray 0.6s ease;
+}
+
+.instantInk_flat .ii-ring__value {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 24px;
+	color: var(--instantink-text);
+}
+
+.instantInk_flat .ii-ring__value small {
+	font-size: 10.5px;
+	font-weight: 500;
+	line-height: 13px;
+	color: var(--instantink-muted);
+}
+
+.instantInk_flat .ii-bars {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 9px;
+	min-width: 0;
+}
+
+.instantInk_flat .ii-bar__line {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	font-size: 12px;
+	line-height: 15px;
+	color: var(--instantink-muted);
+}
+
+.instantInk_flat .ii-bar__line > span:first-child {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.instantInk_flat .ii-bar__line small {
+	font-size: 11px;
+	color: var(--instantink-dim);
+}
+
+.instantInk_flat .ii-bar__line b {
+	flex: none;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--instantink-text);
+}
+
+.instantInk_flat .ii-bar {
+	position: relative;
+	height: 6px;
+	margin-top: 4px;
+	overflow: hidden;
+	background: var(--instantink-track);
+	border-radius: 6px;
+}
+
+.instantInk_flat .ii-bar__fill {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 0;
+	background: var(--instantink-accent);
+	border-radius: 6px;
+	transition: width 0.6s ease;
+}
+
+.instantInk_flat .ii-bar--rollover .ii-bar__fill { background: var(--instantink-ok); }
+.instantInk_flat .ii-bar--additional .ii-bar__fill { background: var(--instantink-warn); }
+
+/* ---------- Historique annuel ---------- */
+
+.instantInk_flat .ii-history-card {
+	height: 150px;
+	padding: 10px 12px 4px 12px;
+}
+
+.instantInk_flat .ii-chart {
+	height: 116px;
+	margin-top: 4px;
+}
+
+/* Infobulle dessinée dans le graphique (au-dessus des barres), sans être coupée */
+.instantInk_flat .ii-chart .highcharts-container {
+	overflow: visible !important;
+}
+
+.instantInk_flat .ii-chart .highcharts-root {
+	font-family: inherit !important;
+}
+
+.instantInk_flat .ii-empty {
+	display: grid;
+	place-items: center;
+	height: 100%;
+	font-size: 11.5px;
+	color: var(--instantink-dim);
+}

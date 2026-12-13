@@ -1,388 +1,499 @@
-<div id="instantInk_widget_flat_ID" class="eqLogic-widget eqLogic noResize instantInk_widget_flat instantInk_widget_flat_#id# instantInk" style="min-width:385px !important; max-width:385px !important; min-height:675px; max-height:675px; text-align:center; border:#border#; border-radius:#border-radius#; background-color:#background-color#; color:#color#; #style#;" data-eqType="#eqType#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="dashboard">
+<div class="eqLogic-widget eqLogic noResize instantInk instantInk_flat instantInk_widget_#id#" style="min-width:385px !important; max-width:385px !important; min-height:744px; max-height:744px; border:#border#; color:#color#; #style#;" data-eqType="#eqType#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="dashboard">
 
-	<div class="text-center widget-name">
-		<span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
-		<a href="#eqLink#" class="reportModeHidden" style="color:var(--eqTitle-color)!important;">#name_display# <span class="object_name">#object_name#</span></a>
-	   	<span class="cmd refresh pull-right cursor" title="{{Rafraichir}}" data-cmd_id="#refresh_id#" onclick="jeedom.cmd.execute({id: #refresh_id#});">
-		   <i class="fas fa-sync" style="color:var(--eqTitle-color)!important;"></i>
-	   	</span>
-		<span class="cmd refresh pull-right cursor" title="{{Obtenir historique}}" data-cmd_id="#getHistory_id#" onclick="jeedom.cmd.execute({id: #getHistory_id#});">
-		   <i class="far fa-chart-bar" style="color:var(--eqTitle-color)!important;"></i>
-	   	</span>
-	</div>
-			
-	<div class="container-fluid">
-		
-		<div>
-			
-			<!-- Image -->
-			<div class="col-xs-6" id="tile" style="height:100px; width: 183px;">
-				<div id="picture" style="height: 100px; width:183px;"> 
-					<img id="img#id#" src="plugins/instantInk/data/#printer_id#id##.png"/>
-				</div>
-			</div>
-
-			<!-- Résumé -->
-			<div class="col-xs-6" id="tile" style="height:100px; width: 183px;">
-				<div class="col-xs-12" id="titre_tile" style="height:50px;">{{Période}}</div>
-				<div class="col-xs-12" id="value_tile" style="height:50px;"><span class="Cmd#period_id#"></span></div>
-			</div>
-
-			<!-- Forfait -->
-			<div class="col-xs-6" id="tile" style="height:100px; width: 183px;">
-				<div class="col-xs-12" id="titre_tile_2" style="height:40px;">{{Abonnement}}</div>
-				<div class="col-xs-12" id="value_tile" style="height:16px;"><span class="Cmd#currentPlan_page_id#"></span>&nbsp;{{pages / mois}}</div>
-				<div class="col-xs-12" id="value_tile" style="height:16px;"><span class="Cmd#currentPlan_price_id#"></span>&nbsp;{{/ mois}}</div>
-				<div class="col-xs-12" id="value_tile" style="height:16px; margin-top: 5px !important;">{{Période : }}<span class="Cmd#billingCycle_price_id#"></span></div>
-			</div>
-
-			<!-- Cartouches -->
-			<div class="col-xs-6" id="tile" style="height:100px; width: 183px;">
-				<div class="col-xs-12 instantInk_progress-container-ink">
-					<div class="col-xs-3 instantInk_progress-ink">
-						<div class="instantInk_progress-bar-ink" id="instantInk_progress-bar-ink_1">
-							<div class="instantInk_level instantInk_black" style="height:70%"></div>
-						</div>
-						<div class="instantInk_line-ink"><span class="Cmd#cartridge_K_id#"></span></div>
-					</div>
-					<div class="col-xs-3 instantInk_progress-ink">
-						<div class="instantInk_progress-bar-ink" id="instantInk_progress-bar-ink_2">
-							<div class="instantInk_level instantInk_cyan"></div>
-						</div>
-						<div class="instantInk_line-ink"><span class="Cmd#cartridge_C_id#"></span></div>
-					</div>
-					<div class="col-xs-3 instantInk_progress-ink">
-						<div class="instantInk_progress-bar-ink" id="instantInk_progress-bar-ink_3">
-							<div class="instantInk_level instantInk_magenta"></div>
-						</div>
-						<div class="instantInk_line-ink"><span class="Cmd#cartridge_M_id#"></span></div>
-					</div>
-					<div class="col-xs-3 instantInk_progress-ink">
-						<div class="instantInk_progress-bar-ink" id="instantInk_progress-bar-ink_4">
-							<div class="instantInk_level instantInk_yellow"></div>
-						</div>
-						<div class="instantInk_line-ink"><span class="Cmd#cartridge_Y_id#"></span></div>
-					</div>
-				</div>							
-			</div>
-
-			<!-- Pages -->
-			<div class="col-xs-12" id="tile" style="height:150px; width:372px;">
-				<div class="col-xs-12 instantInk_progress-container">
-					<div class="col-xs-6 instantInk_line" style="justify-content: left">
-						<span>{{Pages de l'abonnement}}</span>
-					</div>
-					<div class="col-xs-6 instantInk_line" style="justify-content: right">
-						<span class="Cmd#billingCycle_page_id#"></span>&nbsp;/&nbsp;<span class="Cmd#currentPlan_page_id#"></span>
-					</div>
-					<div class="instantInk_progress" id="instantInk_progress_1">
-						<div class="instantInk_progress-bar"></div>
-					</div>
-				</div>
-				<div class="col-xs-12 instantInk_progress-container">
-					<div class="col-xs-6 instantInk_line" style="justify-content: left">
-						<span>{{Pages de report}}</span><span class="Cmd#currentPlan_rollover_id#"></span>
-					</div>
-					<div class="col-xs-6 instantInk_line" style="justify-content: right">
-						<span class="Cmd#billingCycle_rollover_id#"></span>&nbsp;/&nbsp;<span class="Cmd#billingCycle_rollovermax_id#"></span>
-					</div>
-					<div class="instantInk_progress" id="instantInk_progress_2">
-						<div class="instantInk_progress-bar"></div>
-					</div>
-				</div>
-				<div class="col-xs-12 instantInk_progress-container">
-					<div class="col-xs-6 instantInk_line" style="justify-content: left">
-						<span>{{Pages supplémentaires}}</span>
-					</div>
-					<div class="col-xs-6 instantInk_line" style="justify-content: right">
-						<span class="Cmd#billingCycle_additional_id#"></span>&nbsp;/&nbsp;<span class="Cmd#currentPlan_additional_id#"></span>
-					</div>
-					<div class="instantInk_progress" id="instantInk_progress_3">
-						<div class="instantInk_progress-bar"></div>
-					</div>
-				</div>
-			</div>
-
-			<!-- Chart -->
-			<div class="col-xs-12 history_chart#id#" id="tile" style="height:250px; width:372px;">
-				<div class="col-xs-12" id="history_chart#id#"></div>
-			</div>
-
-			<!-- Update -->
-			<div class="col-xs-12" style="height:25px; width:385px;">
-				<div id="last_update">{{Dernière mise à jour : }}<span class="Cmd#lastUpdate_id# state"></span></div>
-			</div>
-			
+	<!-- Barre de titre personnalisée : icône, nom, dernière mise à jour et rafraichissement -->
+	<div class="ii-header">
+		<span class="ii-logo"><i class="fas fa-print"></i></span>
+		<div class="ii-header__text">
+			<a href="#eqLink#" class="ii-header__name">#name_display# <span class="object_name">#object_name#</span></a>
+			<div class="ii-header__sub"><i class="far fa-clock"></i><span class="lastUpdate#id#">-</span></div>
 		</div>
-		
+		<button type="button" class="ii-refresh ii-refresh--secondary ii-cmd historyBtn#id#" data-cmd_id="#getHistory_id#" title="{{Obtenir historique}}"><i class="fas fa-chart-bar"></i></button>
+		<button type="button" class="ii-refresh ii-cmd" data-cmd_id="#refresh_id#" title="{{Rafraichir}}"><i class="fas fa-sync-alt"></i></button>
 	</div>
-	
+
+	<!-- Imprimante, période et abonnement -->
+	<div class="ii-card ii-hero">
+		<div class="ii-hero__picture">
+			<img class="picture#id#" src="plugins/instantInk/data/#printer_id#id##.png" alt="" onerror="this.onerror=null; this.src='plugins/instantInk/data/image_printer_not_found.png';">
+		</div>
+		<span class="ii-hero__sep"></span>
+		<div class="ii-hero__info">
+			<div>
+				<div class="ii-label"><i class="far fa-calendar-alt"></i><span class="periodTitle#id#">{{Période}}</span></div>
+				<div class="ii-value period#id#">-</div>
+			</div>
+			<div>
+				<div class="ii-label"><i class="fas fa-file-invoice"></i>{{Abonnement}}</div>
+				<div class="ii-value"><span class="planPages#id#">-</span> <small>{{pages}} · <span class="planPrice#id#">-</span>{{/mois}}</small></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Tuiles : pages imprimées, prix de la période -->
+	<div class="ii-status-grid">
+		<div class="ii-card ii-status pagesTile#id#">
+			<span class="ii-status__icon"><i class="fas fa-file-alt"></i></span>
+			<div><div class="ii-label">{{Pages imprimées}}</div><div class="ii-value"><span class="printed#id#">-</span> <small>/ <span class="planPagesTile#id#">-</span></small></div></div>
+		</div>
+		<div class="ii-card ii-status">
+			<span class="ii-status__icon"><i class="fas fa-euro-sign"></i></span>
+			<div><div class="ii-label">{{Prix période}}</div><div class="ii-value cyclePrice#id#">-</div></div>
+		</div>
+	</div>
+
+	<!-- Niveaux d'encre -->
+	<div class="ii-card ii-ink-card">
+		<div class="ii-card__title"><i class="fas fa-tint"></i>{{Niveaux d'encre}}
+			<span class="ii-card__aside"><span class="ii-chip inkChip#id#">-</span></span>
+		</div>
+		<div class="ii-inks">
+			<div class="ii-ink ii-ink--K ink#id#" data-color="K">
+				<div class="ii-tank"><div class="ii-tank__level"></div><span class="ii-tank__shine"></span><span class="ii-tank__alert">!</span></div>
+				<div class="ii-ink__value">-</div><div class="ii-ink__name">{{Noir}}</div>
+			</div>
+			<div class="ii-ink ii-ink--C ink#id#" data-color="C">
+				<div class="ii-tank"><div class="ii-tank__level"></div><span class="ii-tank__shine"></span><span class="ii-tank__alert">!</span></div>
+				<div class="ii-ink__value">-</div><div class="ii-ink__name">{{Cyan}}</div>
+			</div>
+			<div class="ii-ink ii-ink--M ink#id#" data-color="M">
+				<div class="ii-tank"><div class="ii-tank__level"></div><span class="ii-tank__shine"></span><span class="ii-tank__alert">!</span></div>
+				<div class="ii-ink__value">-</div><div class="ii-ink__name">{{Magenta}}</div>
+			</div>
+			<div class="ii-ink ii-ink--Y ink#id#" data-color="Y">
+				<div class="ii-tank"><div class="ii-tank__level"></div><span class="ii-tank__shine"></span><span class="ii-tank__alert">!</span></div>
+				<div class="ii-ink__value">-</div><div class="ii-ink__name">{{Jaune}}</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Pages de la période : anneau des pages restantes de l'abonnement et 3 barres -->
+	<div class="ii-card ii-pages-card">
+		<div class="ii-card__title"><i class="fas fa-layer-group"></i>{{Pages de la période}}
+			<span class="ii-card__aside"><b class="totalPages#id#">-</b>{{imprimées}}</span>
+		</div>
+		<div class="ii-pages">
+			<div class="ii-ring">
+				<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ii-ring__track" cx="40" cy="40" r="34" pathLength="100"></circle><circle class="ii-ring__arc ringArc#id#" cx="40" cy="40" r="34" pathLength="100"></circle></svg>
+				<span class="ii-ring__value"><span class="remaining#id#">-</span><small>{{restantes}}</small></span>
+			</div>
+			<div class="ii-bars">
+				<div>
+					<div class="ii-bar__line"><span>{{Abonnement}}</span><b class="barPlanText#id#">-</b></div>
+					<div class="ii-bar"><div class="ii-bar__fill barPlan#id#"></div></div>
+				</div>
+				<div>
+					<div class="ii-bar__line"><span>{{Report}} <small class="rolloverCap#id#"></small></span><b class="barRolloverText#id#">-</b></div>
+					<div class="ii-bar ii-bar--rollover"><div class="ii-bar__fill barRollover#id#"></div></div>
+				</div>
+				<div>
+					<div class="ii-bar__line"><span>{{Pages supplémentaires}}</span><b class="barAdditionalText#id#">-</b></div>
+					<div class="ii-bar ii-bar--additional"><div class="ii-bar__fill barAdditional#id#"></div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Historique annuel -->
+	<div class="ii-card ii-history-card historyCard#id#">
+		<div class="ii-card__title"><i class="fas fa-chart-bar"></i>{{Historique annuel}}
+			<span class="ii-card__aside historyAside#id#">{{moy.}} <b class="historyAvg#id#">-</b>{{p./mois}}</span>
+		</div>
+		<div class="ii-chart" id="history_chart#id#"></div>
+	</div>
+
 	#divGraphInfo#
-	
+
 	<script>
 
-		//----- Theme colors & optional parameters
-		function setTheme#id#() {
-			var link = document.createElement('link');
-			link.type = 'text/css';
-			link.rel = 'stylesheet';
-			
-			if ($('body').attr('data-theme').endsWith('Dark')) {
-				link.href = 'plugins/instantInk/core/template/dashboard/instantInk_dashboard_style_dark.css';
-			}
-			else if ($('body').attr('data-theme').endsWith('Light')) {
-				link.href = 'plugins/instantInk/core/template/dashboard/instantInk_dashboard_style_light.css';
-			}
-			document.head.appendChild(link);
+		var widget#id# = $('.instantInk_widget_#id#');
+
+		//----- Hauteur exacte (contenu à hauteurs fixes + 12px de marge en haut et en bas, cf. instantInk_dashboard_style_common.css)
+		var historyVisible#id# = ('#history_visible#' != '0');
+		var widgetHeight#id# = historyVisible#id# ? 744 : 586;
+		if ( !historyVisible#id# )  {
+			widget#id#.find('.historyCard#id#, .historyBtn#id#').hide();
+		}
+		widget#id#.css('min-height', widgetHeight#id#);
+		widget#id#.css('max-height', widgetHeight#id#);
+
+		//----- Seuil d'alerte des cartouches (%)
+		var inkLowThreshold#id# = 15;
+
+		//----- Valeurs courantes (mises à jour par les commandes)
+		var data#id# = {
+			planPages: '#currentPlan_page#',
+			planRollover: '#currentPlan_rollover#',
+			planAdditional: '#currentPlan_additional#',
+			cyclePages: '#billingCycle_page#',
+			cycleRollover: '#billingCycle_rollover#',
+			cycleRolloverMax: '#billingCycle_rollovermax#',
+			cycleAdditional: '#billingCycle_additional#',
+			inks: { K: '#cartridge_K#', C: '#cartridge_C#', M: '#cartridge_M#', Y: '#cartridge_Y#' },
+			history: []
+		};
+		var inkNames#id# = { K: "{{Noir}}", C: "{{Cyan}}", M: "{{Magenta}}", Y: "{{Jaune}}" };
+
+
+		//----- Helpers
+
+		// Valeur exploitable d'une commande ('', 'NA', null -> '')
+		function cleanValue#id#(value) {
+			value = (value == null) ? '' : String(value).trim();
+			if ( value == '' || value == 'NA' || value == 'null' )  { return ''; }
+			return value;
 		}
 
-		//----- Events
-		$('body').on('changeThemeEvent', function (event,theme) {
+		// Nombre ou null
+		function toNumber#id#(value) {
+			value = cleanValue#id#(value);
+			if ( value == '' )  { return null; }
+			var number = parseFloat(value.replace(',', '.'));
+			return isNaN(number) ? null : number;
+		}
+
+		function percent#id#(value, max) {
+			if ( value == null || max == null || max <= 0 )  { return 0; }
+			return Math.max(0, Math.min(100, value / max * 100));
+		}
+
+		function setText#id#(selector, text) {
+			widget#id#.find(selector).text((text === '' || text == null) ? '-' : text);
+		}
+
+		function fraction#id#(value, max) {
+			return (value == null ? '-' : value) + ' / ' + (max == null ? '-' : max);
+		}
+
+		// Période "08/11/2026 - 07/12/2026" -> titre "Période 2026" (ou "2026-27") et valeur "08/11 → 07/12"
+		function parsePeriod#id#(value) {
+			value = cleanValue#id#(value);
+			var match = value.match(/(\d{2})\/(\d{2})\/(\d{4}).*?(\d{2})\/(\d{2})\/(\d{4})/);
+			if ( !match )  { return { title: "{{Période}}", text: value, month: null }; }
+			var year = (match[3] == match[6]) ? match[3] : match[3] + '-' + match[6].substring(2);
+			return { title: "{{Période}} " + year, text: match[1] + '/' + match[2] + ' → ' + match[4] + '/' + match[5], month: parseInt(match[2], 10) - 1 };
+		}
+
+		// Dernière mise à jour "06/12/2026 11:05:16" -> "Mis à jour le 06/12/2026 à 11:05"
+		function formatUpdate#id#(value) {
+			value = cleanValue#id#(value);
+			var match = value.match(/^(\d{2}\/\d{2}\/\d{4})\s+(\d{2}:\d{2})/);
+			if ( !match )  { return value; }
+			return "{{Mis à jour le}} " + match[1] + " {{à}} " + match[2];
+		}
+
+		// Couleur calculée d'une variable du thème (Highcharts n'interprète pas var(--...))
+		function themeColor#id#(name) {
+			return getComputedStyle(widget#id#[0]).getPropertyValue(name).trim() || '#888888';
+		}
+
+
+		//----- Affichage : pages de la période
+		function updatePages#id#() {
+			var d = data#id#;
+			var plan = toNumber#id#(d.planPages);
+			var pages = toNumber#id#(d.cyclePages);
+			var rollover = toNumber#id#(d.cycleRollover);
+			var rolloverMax = toNumber#id#(d.cycleRolloverMax);
+			var additional = toNumber#id#(d.cycleAdditional);
+			var additionalMax = toNumber#id#(d.planAdditional);
+			var rolloverCap = toNumber#id#(d.planRollover);
+
+			// Tuiles et en-tête
+			setText#id#('.planPages#id#', plan);
+			setText#id#('.planPagesTile#id#', plan);
+			setText#id#('.printed#id#', pages);
+			widget#id#.find('.pagesTile#id#').toggleClass('is-warn', plan != null && pages != null && plan > 0 && pages >= plan * 0.8);
+
+			// Anneau : pages restantes de l'abonnement
+			var remaining = (plan != null && pages != null) ? Math.max(0, plan - pages) : null;
+			setText#id#('.remaining#id#', remaining);
+			widget#id#.find('.ringArc#id#').css('stroke-dasharray', percent#id#(pages, plan) + ' 100');
+
+			// Total imprimé sur la période
+			var total = (pages || 0) + (rollover || 0) + (additional || 0);
+			setText#id#('.totalPages#id#', (pages == null && rollover == null && additional == null) ? '' : total + ' ');
+
+			// Barres
+			setText#id#('.barPlanText#id#', fraction#id#(pages, plan));
+			widget#id#.find('.barPlan#id#').css('width', percent#id#(pages, plan) + '%');
+
+			widget#id#.find('.rolloverCap#id#').text(rolloverCap != null ? '· max ' + rolloverCap : '');
+			setText#id#('.barRolloverText#id#', fraction#id#(rollover, rolloverMax));
+			widget#id#.find('.barRollover#id#').css('width', percent#id#(rollover, rolloverMax) + '%');
+
+			setText#id#('.barAdditionalText#id#', fraction#id#(additional, additionalMax));
+			widget#id#.find('.barAdditional#id#').css('width', percent#id#(additional, additionalMax) + '%');
+		}
+
+		//----- Affichage : niveaux d'encre
+		function updateInks#id#() {
+			var low = [];
+			var known = 0;
+			widget#id#.find('.ink#id#').each(function () {
+				var color = $(this).data('color');
+				var level = toNumber#id#(data#id#.inks[color]);
+				var isLow = (level != null && level < inkLowThreshold#id#);
+				if ( level != null )  { known++; }
+				if ( isLow )  { low.push(inkNames#id#[color]); }
+				$(this).toggleClass('is-low', isLow);
+				var height = (level == null) ? 0 : Math.max(0, Math.min(100, level));
+				$(this).find('.ii-tank__level').css('height', height + '%').toggleClass('is-empty', height == 0);
+				$(this).find('.ii-ink__value').text(level == null ? 'NA' : Math.round(level) + '%');
+			});
+
+			var chip = widget#id#.find('.inkChip#id#').removeClass('is-ok is-warn');
+			if ( known == 0 )  {
+				chip.html('<i class="fas fa-question"></i>').append($('<span>').text("{{Indisponibles}}"));
+			}
+			else if ( low.length == 1 )  {
+				chip.addClass('is-warn').html('<i class="fas fa-exclamation-triangle"></i>').append($('<span>').text("{{%s basse}}".replace('%s', low[0])));
+			}
+			else if ( low.length > 1 )  {
+				chip.addClass('is-warn').html('<i class="fas fa-exclamation-triangle"></i>').append($('<span>').text("{{%s cartouches basses}}".replace('%s', low.length)));
+			}
+			else  {
+				chip.addClass('is-ok').html('<i class="fas fa-check"></i>').append($('<span>').text("{{Niveaux OK}}"));
+			}
+		}
+
+		//----- Affichage : historique annuel
+		var historyChart#id# = null;
+
+		function updateHistory#id#() {
+			if ( !historyVisible#id# || typeof Highcharts === 'undefined' )  { return; }
+			var container = document.getElementById('history_chart#id#');
+			if ( !container )  { return; }
+
+			var history = data#id#.history;
+			var plan = toNumber#id#(data#id#.planPages) || 0;
+
+			if ( historyChart#id# )  {
+				historyChart#id#.destroy();
+				historyChart#id# = null;
+			}
+			if ( history.length == 0 )  {
+				$(container).html($('<div class="ii-empty">').text("{{Aucun historique pour le moment}}"));
+				widget#id#.find('.historyAside#id#').hide();
+				return;
+			}
+			$(container).empty();
+			widget#id#.find('.historyAside#id#').show();
+
+			var months = "{{J,F,M,A,M,J,J,A,S,O,N,D}}".split(',');
+			var categories = [];
+			var base = [];
+			var over = [];
+			var sum = 0;
+			var count = 0;
+			var barColor = themeColor#id#('--instantink-chart-bar');
+			var accent = themeColor#id#('--instantink-accent');
+
+			$.each(history, function (index, item) {
+				var period = parsePeriod#id#(item.period);
+				var pages = toNumber#id#(item.pages);
+				categories.push(period.month != null ? (months[period.month] || '') : '');
+				if ( pages == null )  {
+					base.push(null);
+					over.push(null);
+					return;
+				}
+				sum += pages;
+				count++;
+				var isLast = (index == history.length - 1);
+				base.push({ y: plan > 0 ? Math.min(pages, plan) : pages, color: isLast ? accent : barColor });
+				over.push(plan > 0 ? Math.max(0, pages - plan) : 0);
+			});
+			setText#id#('.historyAvg#id#', count > 0 ? Math.round(sum / count) + ' ' : '');
+
+			historyChart#id# = Highcharts.chart(container, {
+				chart: {
+					type: 'column',
+					height: 116,
+					backgroundColor: 'transparent',
+					spacing: [6, 0, 0, 0],
+					style: { fontFamily: 'inherit' }
+				},
+				title: { text: null },
+				exporting: { enabled: false },
+				credits: { enabled: false },
+				legend: { enabled: false },
+				tooltip: {
+					outside: false,
+					hideDelay: 100,
+					formatter: function () {
+						var item = history[this.point.index] || {};
+						return "{{Période : }}" + (item.period || '') + '<br>{{Pages : }}' + (item.pages == null ? '-' : item.pages) + '<br>{{Prix : }}' + (item.price == null ? '-' : item.price);
+					}
+				},
+				xAxis: {
+					categories: categories,
+					lineWidth: 0,
+					tickLength: 0,
+					labels: { step: 1, autoRotation: false, style: { color: themeColor#id#('--instantink-dim'), fontSize: '10.5px' }, y: 14 }
+				},
+				yAxis: {
+					min: 0,
+					title: { text: null },
+					labels: { enabled: false },
+					gridLineWidth: 0,
+					softMax: plan,
+					plotLines: plan > 0 ? [{
+						value: plan,
+						color: themeColor#id#('--instantink-muted'),
+						dashStyle: 'Dash',
+						width: 1,
+						zIndex: 5
+					}] : []
+				},
+				plotOptions: {
+					column: {
+						stacking: 'normal',
+						pointPadding: 0.1,
+						groupPadding: 0.05,
+						borderWidth: 0,
+						borderRadius: 2,
+						states: { inactive: { opacity: 1 } }
+					}
+				},
+				series: [
+					{ name: 'over', data: over, color: themeColor#id#('--instantink-warn') },
+					{ name: 'base', data: base, color: barColor }
+				]
+			});
+		}
+
+
+		//----- Actions
+		widget#id#.on('click', '.ii-cmd', function () {
+			jeedom.cmd.execute({id: $(this).data('cmd_id')});
+		});
+
+
+		//----- Theme colors
+		// Charge (ou remplace) une feuille de style : un seul <link> par fichier, même avec plusieurs widgets / changements de thème
+		function loadCss#id#(key, href, callback) {
+			href += '?v=#css_version#';		// version des CSS (cf. toHtml) : évite une ancienne feuille en cache après une mise à jour
+			var link = document.querySelector('link[data-instantink-css="' + key + '"]');
+			if ( !link )  {
+				link = document.createElement('link');
+				link.rel = 'stylesheet';
+				link.setAttribute('data-instantink-css', key);
+				document.head.appendChild(link);
+			}
+			if ( link.getAttribute('href') != href )  {
+				if ( callback )  { link.addEventListener('load', callback, { once: true }); }
+				link.href = href;
+			}
+			else if ( callback )  {
+				callback();
+			}
+		}
+
+		function setTheme#id#() {
+			var css = $('body').attr('data-theme').endsWith('Dark') ? 'dark' : 'light';
+			loadCss#id#('dashboard_common', 'plugins/instantInk/core/template/dashboard/instantInk_dashboard_style_common.css');
+			// Graphique redessiné une fois les couleurs du thème chargées
+			loadCss#id#('dashboard_theme', 'plugins/instantInk/core/template/dashboard/instantInk_dashboard_style_' + css + '.css', updateHistory#id#);
+		}
+
+		$('body').on('changeThemeEvent', function (event, theme) {
+			if ( $('.instantInk_widget_#id#').length == 0 )  { return; }
 			setTheme#id#();
 		});
 
+
 		//----- Initialization
-		function timedSetTheme#id#(occurence = 0){
-			if ($('.instantInk_widget_flat_#id#').length == 0) {
+		function timedSetTheme#id#(occurence = 0) {
+			if ( $('.instantInk_widget_#id#').length == 0 )  {
 				return;
 			}
 			if ( $('body')[0].hasAttribute('data-theme') != true )  {
 				occurence++;
-				if (occurence > 40){
+				if ( occurence > 40 )  {
 					return;
 				}
 				setTimeout( () => { timedSetTheme#id#(occurence); }, 500 );
 				return;
 			}
 			setTheme#id#();
-			updateDisplayDashboard#id#();
 		}
-		
+
+
+		//----- Dashboard display update
+
+		//----- Période
+		jeedom.cmd.update['#period_id#'] = function(_options) {
+			var period = parsePeriod#id#(_options.display_value);
+			setText#id#('.periodTitle#id#', period.title);
+			setText#id#('.period#id#', period.text);
+		}
+		jeedom.cmd.update['#period_id#']({display_value: '#period#'});
+
+		//----- Abonnement
+		jeedom.cmd.update['#currentPlan_price_id#'] = function(_options) {
+			setText#id#('.planPrice#id#', cleanValue#id#(_options.display_value));
+		}
+		jeedom.cmd.update['#currentPlan_price_id#']({display_value: '#currentPlan_price#'});
+
+		jeedom.cmd.update['#billingCycle_price_id#'] = function(_options) {
+			setText#id#('.cyclePrice#id#', cleanValue#id#(_options.display_value));
+		}
+		jeedom.cmd.update['#billingCycle_price_id#']({display_value: '#billingCycle_price#'});
+
+		//----- Pages : chaque commande met à jour sa valeur puis l'ensemble du bloc
+		var pagesCmds#id# = {
+			'#currentPlan_page_id#': 'planPages',
+			'#currentPlan_rollover_id#': 'planRollover',
+			'#currentPlan_additional_id#': 'planAdditional',
+			'#billingCycle_page_id#': 'cyclePages',
+			'#billingCycle_rollover_id#': 'cycleRollover',
+			'#billingCycle_rollovermax_id#': 'cycleRolloverMax',
+			'#billingCycle_additional_id#': 'cycleAdditional'
+		};
+		$.each(pagesCmds#id#, function (cmdId, key) {
+			jeedom.cmd.update[cmdId] = function(_options) {
+				data#id#[key] = _options.display_value;
+				updatePages#id#();
+				if ( key == 'planPages' )  { updateHistory#id#(); }
+			}
+		});
+		updatePages#id#();
+
+		//----- Cartouches
+		var inkCmds#id# = { '#cartridge_K_id#': 'K', '#cartridge_C_id#': 'C', '#cartridge_M_id#': 'M', '#cartridge_Y_id#': 'Y' };
+		$.each(inkCmds#id#, function (cmdId, color) {
+			jeedom.cmd.update[cmdId] = function(_options) {
+				data#id#.inks[color] = _options.display_value;
+				updateInks#id#();
+			}
+		});
+		updateInks#id#();
+
+		//----- Dernière mise à jour
+		jeedom.cmd.update['#lastUpdate_id#'] = function(_options) {
+			setText#id#('.lastUpdate#id#', formatUpdate#id#(_options.display_value));
+		}
+		jeedom.cmd.update['#lastUpdate_id#']({display_value: '#lastUpdate#'});
+
+		//----- Historique
+		jeedom.cmd.update['#history_id#'] = function(_options) {
+			var history = [];
+			try {
+				var value = cleanValue#id#(_options.display_value);
+				if ( value != '' )  { history = JSON.parse(value); }
+			} catch (e) {}
+			data#id#.history = Array.isArray(history) ? history : [];
+			updateHistory#id#();
+		}
+		jeedom.cmd.update['#history_id#']({display_value: '#history#'});
+
+		//----- Thème (le graphique est dessiné une fois les couleurs chargées)
 		if ( $('body')[0].hasAttribute('data-theme') == true )  {
 			setTheme#id#();
-			updateDisplayDashboard#id#();
 		}
 		else  {
 			timedSetTheme#id#(0);
 		}
-
-		//----- History display
-		if ( #history_visible# == 0 )  {
-			$('.history_chart#id#').hide();
-			$('.instantInk_widget_flat_#id#').css('min-height', 420);
-			$('.instantInk_widget_flat_#id#').css('max-height', 420);
-		}
-		
-		
-		//----- Dashboard display update
-		function updateDisplayDashboard#id#()  {
-	
-			//----- Period
-			jeedom.cmd.update['#period_id#'] =function(_options) {
-				if ( _options.display_value == 'NA' )  {
-					$('.Cmd#period_id#').empty().append('<span>'+'-'+'</span>');
-				}
-				else  {
-					$('.Cmd#period_id#').empty().append('<span>'+_options.display_value+'</span>');
-				}
-			}
-			jeedom.cmd.update['#period_id#']({display_value: '#period#'});
-
-			//----- Current Plan
-			jeedom.cmd.update['#currentPlan_page_id#'] =function(_options) {
-				$('.Cmd#currentPlan_page_id#').empty().append('<span>'+_options.display_value+'</span>');
-			}
-			jeedom.cmd.update['#currentPlan_page_id#']({display_value: '#currentPlan_page#'});
-
-			jeedom.cmd.update['#currentPlan_rollover_id#'] =function(_options) {
-				$('.Cmd#currentPlan_rollover_id#').empty().append('<span>'+'&nbsp;(max '+_options.display_value+')'+'</span>');
-			}
-			jeedom.cmd.update['#currentPlan_rollover_id#']({display_value: '#currentPlan_rollover#'});
-
-			jeedom.cmd.update['#currentPlan_additional_id#'] =function(_options) {
-				$('.Cmd#currentPlan_additional_id#').empty().append('<span>'+_options.display_value+'</span>');
-			}
-			jeedom.cmd.update['#currentPlan_additional_id#']({display_value: '#currentPlan_additional#'});
-
-			jeedom.cmd.update['#currentPlan_price_id#'] =function(_options) {
-				$('.Cmd#currentPlan_price_id#').empty().append('<span>'+_options.display_value+'</span>');
-			}
-			jeedom.cmd.update['#currentPlan_price_id#']({display_value: '#currentPlan_price#'});
-
-			//----- Billing Cycle
-			jeedom.cmd.update['#billingCycle_page_id#'] =function(_options) {
-				$('.Cmd#billingCycle_page_id#').empty().append('<span>'+_options.display_value+'</span>');
-				var ratio = parseInt('#billingCycle_page#',10) / parseInt('#currentPlan_page#',10) * 100;
-				$('#instantInk_progress_1').empty().append('<div class="instantInk_progress-bar" style="width: '+ratio+'%"></div>');
-			}
-			jeedom.cmd.update['#billingCycle_page_id#']({display_value: '#billingCycle_page#'});
-
-			jeedom.cmd.update['#billingCycle_rollover_id#'] =function(_options) {
-				$('.Cmd#billingCycle_rollover_id#').empty().append('<span>'+_options.display_value+'</span>');
-				var ratio = parseInt('#billingCycle_rollover#',10) / parseInt('#billingCycle_rollovermax#',10) * 100;
-				$('#instantInk_progress_2').empty().append('<div class="instantInk_progress-bar" style="width: '+ratio+'%"></div>');
-			}
-			jeedom.cmd.update['#billingCycle_rollover_id#']({display_value: '#billingCycle_rollover#'});
-
-			jeedom.cmd.update['#billingCycle_additional_id#'] =function(_options) {
-				$('.Cmd#billingCycle_additional_id#').empty().append('<span>'+_options.display_value+'</span>');
-				var ratio = parseInt('#billingCycle_additional#',10) / parseInt('#currentPlan_additional#',10) * 100;
-				$('#instantInk_progress_3').empty().append('<div class="instantInk_progress-bar" style="width: '+ratio+'%"></div>');
-			}
-			jeedom.cmd.update['#billingCycle_additional_id#']({display_value: '#billingCycle_additional#'});
-
-			jeedom.cmd.update['#billingCycle_rollovermax_id#'] =function(_options) {
-				$('.Cmd#billingCycle_rollovermax_id#').empty().append('<span>'+_options.display_value+'</span>');
-			}
-			jeedom.cmd.update['#billingCycle_rollovermax_id#']({display_value: '#billingCycle_rollovermax#'});
-
-			jeedom.cmd.update['#billingCycle_price_id#'] =function(_options) {
-				$('.Cmd#billingCycle_price_id#').empty().append('<span>'+_options.display_value+'</span>');
-			}
-			jeedom.cmd.update['#billingCycle_price_id#']({display_value: '#billingCycle_price#'});
-
-			//----- Cartridge
-			jeedom.cmd.update['#cartridge_K_id#'] =function(_options) {
-				if ( _options.display_value != '' && _options.display_value != null )  {
-					$('.Cmd#cartridge_K_id#').empty().append('<span>'+_options.display_value+'%</span>');
-					$('#instantInk_progress-bar-ink_1').empty().append('<div class="instantInk_level instantInk_black" style="height: '+_options.display_value+'%"></div>');
-				}
-				else {
-					$('.Cmd#cartridge_K_id#').empty().append('<span>NA</span>');
-					$('#instantInk_progress-bar-ink_1').empty().append('<div class="instantInk_level instantInk_black" style="height: 0%"></div>');
-				}
-			}
-			jeedom.cmd.update['#cartridge_K_id#']({display_value: '#cartridge_K#'});
-			
-			jeedom.cmd.update['#cartridge_C_id#'] =function(_options) {
-				if ( _options.display_value != '' && _options.display_value != null )  {
-					$('.Cmd#cartridge_C_id#').empty().append('<span>'+_options.display_value+'%</span>');
-					$('#instantInk_progress-bar-ink_2').empty().append('<div class="instantInk_level instantInk_cyan" style="height: '+_options.display_value+'%"></div>');
-				}
-				else {
-					$('.Cmd#cartridge_C_id#').empty().append('<span>NA</span>');
-					$('#instantInk_progress-bar-ink_2').empty().append('<div class="instantInk_level instantInk_cyan" style="height: 0%"></div>');
-				}
-			}
-			jeedom.cmd.update['#cartridge_C_id#']({display_value: '#cartridge_C#'});
-			
-			jeedom.cmd.update['#cartridge_M_id#'] =function(_options) {
-				if ( _options.display_value != '' && _options.display_value != null )  {
-					$('.Cmd#cartridge_M_id#').empty().append('<span>'+_options.display_value+'%</span>');
-					$('#instantInk_progress-bar-ink_3').empty().append('<div class="instantInk_level instantInk_magenta" style="height: '+_options.display_value+'%"></div>');
-				}
-				else {
-					$('.Cmd#cartridge_M_id#').empty().append('<span>NA</span>');
-					$('#instantInk_progress-bar-ink_3').empty().append('<div class="instantInk_level instantInk_magenta" style="height: 0%"></div>');
-				}
-			}
-			jeedom.cmd.update['#cartridge_M_id#']({display_value: '#cartridge_M#'});
-			
-			jeedom.cmd.update['#cartridge_Y_id#'] =function(_options) {
-				if ( _options.display_value != '' && _options.display_value != null )  {
-					$('.Cmd#cartridge_Y_id#').empty().append('<span>'+_options.display_value+'%</span>');
-					$('#instantInk_progress-bar-ink_4').empty().append('<div class="instantInk_level instantInk_yellow" style="height: '+_options.display_value+'%"></div>');
-				}
-				else {
-					$('.Cmd#cartridge_Y_id#').empty().append('<span>NA</span>');
-					$('#instantInk_progress-bar-ink_4').empty().append('<div class="instantInk_level instantInk_yellow" style="height: 0%"></div>');
-				}
-			}
-			jeedom.cmd.update['#cartridge_Y_id#']({display_value: '#cartridge_Y#'});
-			
-			//----- Last update
-			jeedom.cmd.update['#lastUpdate_id#'] = function(_options) {
-				$('.Cmd#lastUpdate_id#').empty().append('<span>'+_options.display_value+'</span>');
-			}
-			jeedom.cmd.update['#lastUpdate_id#']({display_value:'#lastUpdate#'});
-
-			//----- History chart
-			var history_period	= [];
-			var history_pages	= [];
-			var history_price	= [];
-						
-			jeedom.cmd.update['#history_id#'] = function(_options) {
-				if (_options.display_value && _options.display_value.trim() !== '') {
-					var history = jQuery.parseJSON(_options.display_value);
-					jQuery.each(history,function(key, value){
-						history_period.push(value.period);
-						history_pages.push(value.pages);
-						history_price.push(value.price);
-					});
-				}
-			}
-			jeedom.cmd.update['#history_id#']({display_value:'#history#'});
-
-			var history_chart#id# = new Highcharts.chart('history_chart#id#', {
-				
-				chart: {
-					type: 'column',
-					zoomType: 'x',
-					height: 250,
-				},
-				exporting: {
-					enabled: false
-				},
-				title: {
-					text: '{{Historique annuel}}',
-					align: 'center',
-				},
-				tooltip: {
-					formatter: function() {
-						var tooltipContent = '<span style="font-size: 10px; color:' + this.series.color + '"></span>';
-						var periodValue = this.x;
-						tooltipContent += '{{Période : }}' + periodValue;
-						var pagesValue = this.y;
-						tooltipContent += '<br>{{Pages : }}' + pagesValue;						
-						var priceValue = history_price[this.point.index];
-						tooltipContent += '<br>{{Prix : }}' + priceValue;
-						return tooltipContent;
-					}
-				},
-				yAxis: {
-					min: 0,
-					title: {
-						text: null,
-					},
-					plotLines: [{
-						value: '#currentPlan_page#',
-						color: '#7B0000',
-						width: 1,
-						zIndex: 5,
-					}]
-				},
-				xAxis: {
-					categories: history_period,
-					lineWidth: 0,
-					title: {
-						text: null,
-					},
-					labels: {
-						enabled: false
-					},
-				},
-				legend: {
-						enabled: false
-				},
-				plotOptions: {
-					column: {
-						pointPadding: 0.1,
-						borderWidth: 0,
-					}
-				},
-				series: [
-					{
-						name: "Pages",
-						color: 'var(--txt-color)',
-						data: history_pages,
-						borderRadius: 2
-					},
-				],
-				credits: {
-					enabled: false
-				}
-			});
-		}	
 
 	</script>
 

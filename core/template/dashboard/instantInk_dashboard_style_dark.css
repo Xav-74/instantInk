@@ -1,161 +1,48 @@
-.instantInk_widget_flat .container-fluid {
-	margin : 3px 3px 3px 3px !important;
-	padding : 0px 0px 0px 0px !important;
-}
+/*
+ * instantInk - Widget dashboard : Thème sombre (core2019_Dark)
+ * Uniquement les couleurs : la mise en page est dans instantInk_dashboard_style_common.css
+ */
 
-.instantInk_widget_flat #tile {
-    margin : 3px 3px 3px 3px !important;
-	padding : 0px 0px 0px 0px !important;
-	background-color : rgb(var(--bg-color)) !important;
-	filter : contrast(80%);
-	border : solid;
-	border-width : 2px;
-	border-radius : 10px;
-	border-color : rgb(30,30,30);
-}
+.instantInk_flat {
 
-.instantInk_widget_flat #picture {
-	display : flex;
-	justify-content : center;
-}
+	/* Fond */
+	--instantink-widget: linear-gradient(180deg, #161c28 0%, #10141b 100%);
 
-.instantInk_widget_flat #titre_tile {
-	font-size : 20px;
-	color : var(--txt-color) !important;
-	text-align : center;
-	margin : 0px 0px 0px 0px !important;
-	padding : 20px 0px 0px 0px !important;
-	font-weight : bold;
-}
+	/* Textes */
+	--instantink-text: #eef1f6;
+	--instantink-muted: #8a93a3;
+	--instantink-dim: #5d6575;
 
-.instantInk_widget_flat #value_tile {
-	font-size : 12px;
-	color : var(--txt-color) !important;
-	text-align : center;
-	margin : 0px 0px 0px 0px !important;
-	padding : 0px 0px 0px 0px !important;
-}
+	/* Surfaces */
+	--instantink-card: linear-gradient(180deg, #1a1f29, #151920);
+	--instantink-border: rgba(255, 255, 255, 0.07);
+	--instantink-inset: #10131a;
+	--instantink-shadow: none;
 
-.instantInk_widget_flat #titre_tile_2 {
-	font-size : 20px;
-	color : var(--txt-color) !important;
-	text-align : center;
-	margin : 0px 0px 0px 0px !important;
-	padding : 0px 0px 0px 0px !important;
-	font-weight : bold;
-}
+	/* Jauges, barres et graphique */
+	--instantink-track: #262b34;
+	--instantink-chart-bar: #2e3440;
 
-.instantInk_widget_flat #last_update {
-	font-size : 11px;
-	text-align : center;
-    margin : 5px 0px 0px 0px !important;
-}
+	/* Réservoirs d'encre */
+	--instantink-tank-border: #2b313c;
+	--instantink-tick: rgba(255, 255, 255, 0.14);
+	--instantink-ink-k: #3d4350;
+	--instantink-ink-k-light: #5a6170;
 
-.instantInk_progress-container{
-    height : 25px;
-	margin-top : 10px !important;
-	margin-bottom : 10px !important;
-}
+	/* Icône du titre */
+	--instantink-logo: #ffffff;
 
-.instantInk_line{
-    display : flex;
-    font-size : 12px;
-	padding : 0px 0px 0px 0px !important;
-}
+	/* Icônes, bouton Actualiser (bleu myBMW) */
+	--instantink-icon: #3a5a7a;
+	--instantink-icon-text: #8fb0d3;
+	--instantink-icon-bg: rgba(58, 90, 122, 0.28);
 
-.instantInk_progress{
-    width: 100%;
-    height: 10px;
-    background : rgb(var(--bg-color)) !important;
-	filter : contrast(75%);
-	border-radius : 5px;
-    overflow : hidden;
-}
+	/* Accent (anneau, barres, dernier mois) */
+	--instantink-accent: #4f7ba6;
 
-.instantInk_progress-bar{
-    height : 10px;
-    background : var(--txt-color);
-	border-radius : 5px;
-    overflow : hidden;
-}
-
-.instantInk_progress-container-ink{
-    height : 100px;
-}
-
-.instantInk_progress-ink{
-    padding : 5px 0px 0px 5px !important;
-}
-
-.instantInk_progress-bar-ink{
-    width : 25px;
-    height : 70px;
-    border : solid;
-	border-width : 1px;
-	border-radius : 5px;
-	border-color : var(--txt-color) !important;
-    overflow : hidden;
-    background : rgb(var(--bg-color)) !important;
-	filter : contrast(75%);
-}
-
-.instantInk_level{
-    position : absolute;
-    bottom : 0;
-    width : 100%;
-}
-
-.instantInk_black{ 
-	background : linear-gradient(
-        to top,
-        #000000 0%,
-        #000000 75%,
-        rgb(var(--bg-color)) 100%
-	);
-}
-
-.instantInk_cyan{
-	background : linear-gradient(
-        to top,
-        #00FFFF 0%,
-        #00FFFF 75%,
-        rgb(var(--bg-color)) 100%
-	);
-}
-
-.instantInk_magenta{
-	background : #FF00FF;
-	background : linear-gradient(
-        to top,
-        #FF00FF 0%,
-        #FF00FF 75%,
-        rgb(var(--bg-color)) 100%
-	);
-}
-
-.instantInk_yellow{
-	background : #FFFF00;
-	background : linear-gradient(
-        to top,
-        #FFFF00 0%,
-        #FFFF00 75%,
-        rgb(var(--bg-color)) 100%
-	);
-}
-
-.instantInk_line-ink{
-    width : 30px;
-	margin-top :2px;
-	margin-left : -2px;
-	font-size : 12px;
-}
-
-.highcharts-root {
-	font-family: Roboto !important;
-}
-
-.highcharts-title {
-	font-size: 20px !important;
-	fill : var(--txt-color) !important;
-	font-weight : bold;
+	/* États */
+	--instantink-ok: #34d399;
+	--instantink-ok-bg: rgba(52, 211, 153, 0.12);
+	--instantink-warn: #fbbf24;
+	--instantink-warn-bg: rgba(251, 191, 36, 0.13);
 }

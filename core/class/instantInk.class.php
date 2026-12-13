@@ -221,6 +221,10 @@ class instantInk extends eqLogic {
 		$template = 'instantInk_dashboard_flatdesign';
 		$replace['#template#'] = $template;
 
+		// Version des feuilles de style (date de la plus récente) : ajoutée à leur URL pour que les navigateurs ne gardent pas une ancienne version en cache
+		$cssFiles = glob(__DIR__ . '/../template/dashboard/*.css');
+		$replace['#css_version#'] = $cssFiles ? max(array_map('filemtime', $cssFiles)) : 0;
+
 		$filepath = 'plugins/'.__CLASS__.'/core/template/'.$version.'/'.$template.'.html';
         $html = template_replace($replace, getTemplate('core', $version, $template, 'instantInk'));
         $html = translate::exec($html, $filepath);
