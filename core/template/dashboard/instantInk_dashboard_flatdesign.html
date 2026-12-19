@@ -1,4 +1,4 @@
-<div class="eqLogic-widget eqLogic noResize instantInk instantInk_flat instantInk_widget_#id#" style="min-width:385px !important; max-width:385px !important; min-height:744px; max-height:744px; border:#border#; color:#color#; #style#;" data-eqType="#eqType#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="dashboard">
+<div class="eqLogic-widget eqLogic noResize instantInk instantInk_flat instantInk_widget_#id#" style="min-width:385px !important; max-width:385px !important; min-height:746px; max-height:746px; border:#border#; color:#color#; #style#;" data-eqType="#eqType#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="dashboard">
 
 	<!-- Barre de titre personnalisée : icône, nom, dernière mise à jour et rafraichissement -->
 	<div class="ii-header">
@@ -8,7 +8,7 @@
 			<div class="ii-header__sub"><i class="far fa-clock"></i><span class="lastUpdate#id#">-</span></div>
 		</div>
 		<button type="button" class="ii-refresh ii-refresh--secondary ii-cmd historyBtn#id#" data-cmd_id="#getHistory_id#" title="{{Obtenir historique}}"><i class="fas fa-chart-bar"></i></button>
-		<button type="button" class="ii-refresh ii-cmd" data-cmd_id="#refresh_id#" title="{{Rafraichir}}"><i class="fas fa-sync-alt"></i></button>
+		<span class="ii-refresh ii-cmd cmd refresh" data-cmd_id="#refresh_id#" title="{{Rafraichir}}"><i class="fas fa-sync-alt"></i></span>
 	</div>
 
 	<!-- Imprimante, période et abonnement -->
@@ -107,9 +107,9 @@
 
 		var widget#id# = $('.instantInk_widget_#id#');
 
-		//----- Hauteur exacte (contenu à hauteurs fixes + 12px de marge en haut et en bas, cf. instantInk_dashboard_style_common.css)
+		//----- Hauteur exacte (contenu à hauteurs fixes + 12px de marge et 1px de bordure en haut et en bas, cf. instantInk_dashboard_style_common.css)
 		var historyVisible#id# = ('#history_visible#' != '0');
-		var widgetHeight#id# = historyVisible#id# ? 744 : 586;
+		var widgetHeight#id# = historyVisible#id# ? 746 : 588;
 		if ( !historyVisible#id# )  {
 			widget#id#.find('.historyCard#id#, .historyBtn#id#').hide();
 		}
@@ -364,6 +364,8 @@
 
 
 		//----- Actions
+		// Mécanisme natif : jeedom.cmd.execute retrouve le widget via l'élément .cmd[data-cmd_id] cliqué
+		// et fait tourner l'icône .cmd.refresh (classe spinning) jusqu'à la fin de l'action
 		widget#id#.on('click', '.ii-cmd', function () {
 			jeedom.cmd.execute({id: $(this).data('cmd_id')});
 		});

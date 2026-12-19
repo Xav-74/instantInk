@@ -32,7 +32,7 @@
 	/* Icône du titre (blanc illisible sur fond clair : couleur du texte) */
 	--instantink-logo: var(--instantink-text);
 
-	/* Icônes, bouton Actualiser (bleu myBMW) */
+	/* Icônes, bouton Actualiser */
 	--instantink-icon: #3a5a7a;
 	--instantink-icon-text: #3a5a7a;
 	--instantink-icon-bg: rgba(58, 90, 122, 0.16);
