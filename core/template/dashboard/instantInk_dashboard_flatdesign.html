@@ -7,8 +7,8 @@
 			<a href="#eqLink#" class="ii-header__name">#name_display# <span class="object_name">#object_name#</span></a>
 			<div class="ii-header__sub"><i class="far fa-clock"></i><span class="lastUpdate#id#">-</span></div>
 		</div>
-		<button type="button" class="ii-refresh ii-refresh--secondary ii-cmd historyBtn#id#" data-cmd_id="#getHistory_id#" title="{{Obtenir historique}}"><i class="fas fa-chart-bar"></i></button>
-		<span class="ii-refresh ii-cmd cmd refresh" data-cmd_id="#refresh_id#" title="{{Rafraichir}}"><i class="fas fa-sync-alt"></i></span>
+		<span class="ii-refresh ii-refresh--secondary cmd cursor historyBtn#id#" data-cmd_id="#getHistory_id#" title="{{Obtenir historique}}" onclick="jeedom.cmd.execute({id: #getHistory_id#});"><i class="fas fa-chart-bar"></i></span>
+		<span class="ii-refresh cmd refresh cursor" data-cmd_id="#refresh_id#" title="{{Rafraichir}}" onclick="jeedom.cmd.execute({id: #refresh_id#});"><i class="fas fa-sync-alt"></i></span>
 	</div>
 
 	<!-- Imprimante, période et abonnement -->
@@ -363,14 +363,6 @@
 		}
 
 
-		//----- Actions
-		// Mécanisme natif : jeedom.cmd.execute retrouve le widget via l'élément .cmd[data-cmd_id] cliqué
-		// et fait tourner l'icône .cmd.refresh (classe spinning) jusqu'à la fin de l'action
-		widget#id#.on('click', '.ii-cmd', function () {
-			jeedom.cmd.execute({id: $(this).data('cmd_id')});
-		});
-
-
 		//----- Theme colors
 		// Charge (ou remplace) une feuille de style : un seul <link> par fichier, même avec plusieurs widgets / changements de thème
 		function loadCss#id#(key, href, callback) {
@@ -398,7 +390,7 @@
 			loadCss#id#('dashboard_theme', 'plugins/instantInk/core/template/dashboard/instantInk_dashboard_style_' + css + '.css', updateHistory#id#);
 		}
 
-		$('body').on('changeThemeEvent', function (event, theme) {
+		$('body').off('changeThemeEvent.instantInk#id#').on('changeThemeEvent.instantInk#id#', function (event, theme) {
 			if ( $('.instantInk_widget_#id#').length == 0 )  { return; }
 			setTheme#id#();
 		});

@@ -111,9 +111,9 @@
 	filter: brightness(1.15);
 }
 
-/* Le bouton porte les classes natives "cmd refresh" (rotation de l'icône pendant les actions, gérée par Jeedom) :
+/* Boutons Jeedom natifs : "cmd cursor", plus "refresh" sur le bouton Rafraichir (seule icône qui tourne pendant les actions) :
    on neutralise les styles du cœur prévus pour la petite icône de la barre de titre standard */
-div.eqLogic-widget.instantInk_flat span.ii-refresh.cmd.refresh {
+div.eqLogic-widget.instantInk_flat span.ii-refresh.cmd {
 	position: static !important;
 	display: grid !important;
 	place-items: center !important;
@@ -123,11 +123,12 @@ div.eqLogic-widget.instantInk_flat span.ii-refresh.cmd.refresh {
 	padding: 0 !important;				/* le cœur ajoute une marge interne à l'icône refresh standard : elle décentrait l'icône */
 	line-height: 0 !important;
 	text-align: center !important;
+	cursor: pointer !important;
 }
 
 /* Icône dans une boîte carrée de 14px, sans marge ni décalage : centrée dans le rond, y compris pendant la rotation */
-div.eqLogic-widget.instantInk_flat span.ii-refresh.cmd.refresh > i,
-div.eqLogic-widget.instantInk_flat span.ii-refresh.cmd.refresh > i:hover {
+div.eqLogic-widget.instantInk_flat span.ii-refresh.cmd > i,
+div.eqLogic-widget.instantInk_flat span.ii-refresh.cmd > i:hover {
 	position: static !important;
 	display: block !important;
 	width: 14px !important;
@@ -144,6 +145,11 @@ div.eqLogic-widget.instantInk_flat span.ii-refresh.cmd.refresh > i:hover {
 .instantInk_flat .ii-refresh--secondary {
 	color: var(--instantink-icon-text) !important;
 	background: var(--instantink-icon-bg) !important;
+}
+
+div.eqLogic-widget.instantInk_flat span.ii-refresh--secondary.cmd > i,
+div.eqLogic-widget.instantInk_flat span.ii-refresh--secondary.cmd > i:hover {
+	color: var(--instantink-icon-text) !important;
 }
 
 /* ---------- Eléments génériques ---------- */
